@@ -134,4 +134,4 @@ Score giảm **71,67% → 61,67%**. Report gate cho `score_drop=0.10`, gấp 5 l
 
 - Đề bài `CHECKPOINTS.md`, `RULES.md`, `RUBRIC.md`, `SUBMISSION.md` và policy `gate-v1` trong repo.
 - [Tích hợp Google ADK trên Langfuse](https://langfuse.com/integrations/frameworks/google-adk).
-- ChatGPT/Codex hỗ trợ đọc đề, triển khai bản nháp TODO và test, chạy CLI, đối chiếu Langfuse, phân tích report và soạn báo cáo. Các số đo và ID lấy từ lượt chạy thật trên MSSV trong `student.yaml`.
+- ChatGPT/Codex hỗ trợ đọc đề, triển khai bản nháp TODO, hỗ trợ hướng dẫn chạy các bước
