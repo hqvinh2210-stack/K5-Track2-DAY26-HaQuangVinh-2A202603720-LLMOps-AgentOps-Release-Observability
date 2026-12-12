@@ -21,10 +21,10 @@ Cài instrumentation OpenTelemetry và đăng ký `say_hello` vào `hello_agent`
 
 | Ví dụ | Nội dung cần nhìn thấy trên Langfuse | Trace ID / ảnh |
 | --- | --- | --- |
-| 1 | Generation của hello agent và tool `say_hello` | `06e87f80993a2aa2dfad1824453289ee` |
-| 2 | `hello-agent-request` với tags `google-adk`, `cookbook` và metadata `example = named-trace` | `375964ec9db16ff97f46942651332a67` |
-| 3 | `research-pipeline` có span riêng cho `researcher` và `writer`. Writer tổng hợp phần ghi chú về cost, latency và prompt management | `85ac1a64f26141ccb41924040b5a7278` |
-| 4 | `adk-request` nhận score NUMERIC `user-feedback = 1`. Lệnh tạo score gửi comment `The answer was helpful.` | `589d16ad8bb1561d1850d2cf8797fbee` |
+| 1 | Generation của hello agent và tool `say_hello` | `06e87f80993a2aa2dfad1824453289ee` · [Ảnh](../../submission/evidence/cp1-trace-example1.jpg) |
+| 2 | `hello-agent-request` với tags `google-adk`, `cookbook` và metadata `example = named-trace` | `375964ec9db16ff97f46942651332a67` · [Ảnh](../../submission/evidence/cp1-trace-named.jpg) |
+| 3 | `research-pipeline` có span riêng cho `researcher` và `writer`. Writer tổng hợp phần ghi chú về cost, latency và prompt management | `85ac1a64f26141ccb41924040b5a7278` · [Ảnh](../../submission/evidence/cp1-trace-pipeline.jpg) |
+| 4 | `adk-request` nhận score NUMERIC `user-feedback = 1`. Lệnh tạo score gửi comment `The answer was helpful.` | `589d16ad8bb1561d1850d2cf8797fbee` · [Ảnh](../../submission/evidence/cp1-trace-score.jpg) |
 
 `Runner.run()` thực thi agent trên worker thread riêng. Scope OpenTelemetry của `propagate_attributes` ở luồng gọi có thể bị mất khi qua thread. `run_async()` giữ vòng lặp chạy agent trong async context hiện tại, nơi span kế thừa tên, tag và metadata. [Langfuse Google ADK](https://langfuse.com/integrations/frameworks/google-adk).
 
@@ -34,7 +34,7 @@ Baseline v1 có digest `sha256:417e8368e80dc27a`. Hàm băm lấy `model`, `para
 
 Trong `eval-v1-baseline.json`, judge chấm đủ 20/20. Score **65,0%** là trung bình accuracy của `category 85%`, `priority 50%` và `escalate 60%`. JSON hợp lệ 95%, tool error 0%, p95 1.073,6 ms và chi phí 0,000064 USD/ticket.
 
-Field yếu nhất là `priority`. Hai ticket dưới đây có JSON hợp lệ nhưng bị xếp thấp hơn gold. Cả hai trace mang version `v1-417e8368`, run `eval-main-a924c447`.
+Field yếu nhất là `priority`. Hai ticket dưới đây có JSON hợp lệ nhưng bị xếp thấp hơn gold. Cả hai trace mang version `v1-417e8368`, run `eval-main-a924c447`. [Ảnh Tracing lọc theo version v1](../../submission/evidence/cp2-langfuse-filter-v1.jpg).
 
 | Ticket | Dấu hiệu trong ticket | Gold | Output v1 | Trace |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Prompt dài hơn làm chi phí và độ trễ giả lập tăng. p95 vẫn dư�
 
 - `rel-ebf2f122fb` · `PAUSED`. Với `--judge-timeout 0.3`, hai phía đều được chấm 15/20, coverage 75% thấp hơn 90%. Candidate được đăng ký là v2, production giữ v1.
 - `rel-9caa49c4ab` · `PROMOTED`. Judge chấm 20/20. Gate PASS và nhãn chuyển v1 → v2. [Report gate của lần promote](../../submission/reports/rel-9caa49c4ab-gate.json).
-- Cùng ticket `T021`, baseline xuất `P3` và candidate xuất `P1`, trùng gold. Trace v1 `6799cca6c94db57704f01ba7e1a828ef` · Trace v2 `9f83fe6357486f702136e1ab63026914`.
+- Cùng ticket `T021`, baseline xuất `P3` và candidate xuất `P1`, trùng gold. Trace v1 `6799cca6c94db57704f01ba7e1a828ef` · trace v2 `9f83fe6357486f702136e1ab63026914`. [Ảnh v1](../../submission/evidence/cp4-trace-v1-T021.jpg) · [Ảnh v2](../../submission/evidence/cp4-trace-v2-T021.jpg).
 - PR v2 vào `main` đã chạy `eval-gate` với baseline v1 và có kết quả **PASS**. Workflow chạy đủ 11 test trước khi so candidate. PR đã được merge khi check xanh. [PR #1](https://github.com/hqvinh2210-stack/K5-Track2-DAY26-HaQuangVinh-2A202603720-LLMOps-AgentOps-Release-Observability/pull/1) · [Ảnh check xanh](../../submission/evidence/cp4-pr-green.jpg) · [Log GitHub Actions](../../submission/evidence/cp4-github-actions.txt).
 
 ## 6. CP5 — Báo cáo sự cố hotfix
@@ -102,7 +102,7 @@ CLI `make-fault` tạo `v3-hotfix.yaml` với digest `sha256:676a1c4aa99e2e59`. 
 | `T007` | `category` | `hang_hong` | `hoan_tien` | Ticket hàng hỏng bị gắn nhãn hoàn tiền |
 | `T032` | `escalate` | `true` | `false` | Ticket cần chuyển cấp bị bỏ cờ |
 
-Hai trace từ `rel-fdbc439551-candidate.json` mang version `cand-676a1c4a`. Report quan sát production sau override mang version `v3-676a1c4a` và tái hiện regression với cùng digest. Trace `T014` `a9d6eb0630f7253317283eb1ca374ca4` · Trace `T007` `4f5d6ecbac6031bd7b2d17055453a130`.
+Hai trace từ `rel-fdbc439551-candidate.json` mang version `cand-676a1c4a`. Report quan sát production sau override mang version `v3-676a1c4a` và tái hiện regression với cùng digest. Trace `T014` `a9d6eb0630f7253317283eb1ca374ca4` · trace `T007` `4f5d6ecbac6031bd7b2d17055453a130`. [Ảnh T014](../../submission/evidence/cp5-trace-hotfix-1.jpg) · [Ảnh T007](../../submission/evidence/cp5-trace-hotfix-2.jpg).
 
 Score giảm **71,67% → 61,67%**. Report gate cho `score_drop=0.10`, gấp 5 lần mức tối đa `0.02`. JSON hợp lệ vẫn 95% và tool error vẫn 0%, vừa đạt cả hai ngưỡng tuyệt đối. Policy chỉ có hai ngưỡng đó sẽ cho hotfix qua. P95 ratio `1.0054` và cost ratio `1.0` cũng đạt giới hạn, nên chất lượng phân loại là nguyên nhân khiến gate chặn lần này.
 
@@ -127,7 +127,7 @@ Score giảm **71,67% → 61,67%**. Report gate cho `score_drop=0.10`, gấp 5 l
 ## 9. Tự đánh giá
 
 - Test công khai và bonus · **11/11 pass**. Các bước trạng thái đã đối chiếu với audit, registry và report CLI.
-- C1 có bốn trace và score đã xác minh qua API. C2 và C3 đã kiểm tra logic và số liệu có trace. C4 và C5 có check GitHub xanh/đỏ, ảnh, log và audit. Cần bổ sung ảnh từ giao diện Langfuse hoặc cấp quyền xem project Langfuse và cung cấp các trace ID trong báo cáo, rồi tự nộp link repo trên LMS.
+- C1 có bốn trace với ảnh và score đã xác minh qua API. C2 và C3 đã kiểm tra logic và số liệu có trace. C4 và C5 có check GitHub xanh/đỏ, ảnh trace, log và audit. C6 cần kiểm tra thông tin cá nhân rồi tự nộp link repo trên LMS.
 - Điểm rút ra từ sự cố · Hotfix vẫn phát JSON hợp lệ và tool hoạt động, nhưng priority giảm 15 điểm phần trăm. Giữ baseline cùng tập ticket và check `score_drop` làm lộ lỗi mà hai ngưỡng tuyệt đối bỏ sót.
 
 ## 10. Tài liệu tham khảo
