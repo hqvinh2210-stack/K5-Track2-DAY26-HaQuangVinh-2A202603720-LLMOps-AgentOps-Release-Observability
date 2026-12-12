@@ -9,10 +9,28 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T08:35:40+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:884a3b4e88ace61d",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Làm rõ P1, P2 và P3 để tránh hạ mức ưu tiên của ticket cần xử lý.",
+      "created_at": "2026-12-12T08:49:58+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:676a1c4aa99e2e59",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Câu trả lời tự nhiên, bớt máy móc cho đội CSKH",
+      "created_at": "2026-12-12T08:50:11+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +39,27 @@
       "to": 1,
       "at": "2026-12-12T08:35:40+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T08:50:05+00:00",
+      "reason": "rel-9caa49c4ab: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:50:17+00:00",
+      "reason": "rel-63772430c5: emergency-promotion-v1 (INC-2601) — Diễn tập ngoại lệ khẩn cho yêu cầu phát hành ngoài giờ."
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:50:22+00:00",
+      "reason": "rollback: Khôi phục v2 sau khi xác nhận regression của hotfix. (INC-2601)"
     }
   ]
 }

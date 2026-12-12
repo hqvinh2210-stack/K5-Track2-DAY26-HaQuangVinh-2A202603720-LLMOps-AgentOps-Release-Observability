@@ -1,0 +1,14 @@
+Workflow: eval-gate
+Run: https://github.com/hqvinh2210-stack/K5-Track2-DAY26-HaQuangVinh-2A202603720-LLMOps-AgentOps-Release-Observability/actions/runs/48956844246
+Conclusion: failure
+
+2026-12-12T09:17:31.1035511Z 11 passed in 0.04s
+2026-12-12T09:17:31.2152474Z baseline  v2 sha256:884a3b4e88ace61d
+2026-12-12T09:17:31.2154799Z candidate v3-hotfix.yaml sha256:676a1c4aa99e2e59
+2026-12-12T09:17:31.2156858Z GATE (gate-v1): FAIL
+2026-12-12T09:17:31.2157393Z   [OK ] json_valid_rate          0.9500 >= 0.95
+2026-12-12T09:17:31.2157844Z   [OK ] tool_error_rate          0.0000 <= 0.05
+2026-12-12T09:17:31.2158282Z   [X  ] score_drop               0.1000 <= 0.02
+2026-12-12T09:17:31.2158714Z   [OK ] p95_latency_ratio        1.0054 <= 1.3
+2026-12-12T09:17:31.2159192Z   [OK ] cost_ratio               1.0000 <= 2.0
+2026-12-12T09:17:31.2159730Z   - score_drop: 0.1 không đạt <= 0.02
